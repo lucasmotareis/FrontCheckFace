@@ -2,12 +2,12 @@ import React, { useState, type ChangeEvent,  } from "react";
 import axios from "axios";
 
 type Pessoa = {
-  nome: string;
-  cpf: string;
-  nome_da_mae: string;
-  data_de_nascimento: string;
+  nome_pasta: string;
   distancia: number;
+  html: string;
 };
+
+
 
 const UploadFoto: React.FC = () => {
   const [file, setFile] = useState<File | null>(null);
@@ -93,30 +93,18 @@ const UploadFoto: React.FC = () => {
           {erro}
         </p>
       )}
+        {resultados.length > 0 && resultados.map((item, idx) => (
+          <div key={idx} style={{ marginBottom: "40px" }}>
+            <h2>{item.nome_pasta} — Distância: {item.distancia.toFixed(2)}</h2>
+            <iframe
+              srcDoc={item.html}
+              style={{ width: "100%", height: "500px", border: "1px solid #ccc" }}
+              title={item.nome_pasta}
+            />
+          </div>
+        ))}
 
-      {resultados.length > 0 && (
-        <div style={{ marginTop: 30 }}>
-          <h3>Resultados encontrados:</h3>
-          {resultados.map((pessoa, i) => (
-            <div
-              key={i}
-              style={{
-                padding: 10,
-                border: "1px solid #ccc",
-                borderRadius: 5,
-                marginBottom: 10,
-                backgroundColor: "#f9f9f9",
-              }}
-            >
-              <p><strong>Nome:</strong> {pessoa.nome}</p>
-              <p><strong>CPF:</strong> {pessoa.cpf}</p>
-              <p><strong>Mãe:</strong> {pessoa.nome_da_mae}</p>
-              <p><strong>Nascimento:</strong> {pessoa.data_de_nascimento}</p>
-              <p><strong>Distância:</strong> {pessoa.distancia.toFixed(4)}</p>
-            </div>
-          ))}
-        </div>
-      )}
+       
     </div>
   );
 };
